@@ -4,6 +4,10 @@ An orchestration loop that implements a set of tracer-bullet tickets with a flee
 
 Like its namesake, it herds: the orchestrator watches for dispatchable tickets (open, unclaimed, all blockers closed), claims them by label, spawns isolated workers in git worktrees, and rounds up their pull requests for a human to merge.
 
+## Status
+
+Active development stopped in September 2026, at version 0.6.0 on npm. The project ran its own fleet on itself. In this repository, Workers opened 58 of the 74 merged pull requests, and 111 issues are closed. The design decisions are in [`docs/adr/`](docs/adr), nine in total. [docs/handoff-ticket-fleet-orchestrator.md](docs/handoff-ticket-fleet-orchestrator.md) has the design context the project started from.
+
 ## The loop
 
 ```
@@ -162,7 +166,3 @@ WantedBy=multi-user.target
 Put the two secrets (`BORDER_COLLIE_APP_PRIVATE_KEY`, `CLAUDE_CODE_OAUTH_TOKEN`) in `/etc/border-collie/env`, readable only by the `border-collie` user, rather than the unit file itself. Enable and start it with `systemctl enable --now border-collie`; upgrade with `npm install -g border-collie@latest && systemctl restart border-collie`.
 
 A repository the daemon cannot reach this poll — a revoked installation, a network blip — is reported and skipped; the rest of the fleet still ticks.
-
-## Status
-
-Design phase. See [docs/handoff-ticket-fleet-orchestrator.md](docs/handoff-ticket-fleet-orchestrator.md) for the design context this project started from, including the decisions already taken and the open questions still to settle.
